@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Medicamento</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<h1>Editar Medicamento</h1>
+
+<form th:action="@{/medicamentos/atualizar}"
+      th:object="${medicamento}"
+      method="post">
+
+    <input type="hidden"
+           th:field="*{codigo}">
+
+    <div>
+        <label>Código:</label>
+        <span th:text="*{codigo}"></span>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Nome:</label>
+        <input type="text"
+               th:field="*{nome}"
+               required>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Dosagem:</label>
+        <input type="number"
+               th:field="*{dosagem}"
+               required>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Tipo da Dosagem:</label>
+        <input type="text"
+               th:field="*{tipoDosagem}"
+               required>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Descrição:</label>
+        <input type="text"
+               th:field="*{descricao}">
+    </div>
+
+    <br>
+
+    <div>
+        <label>Observação:</label>
+        <input type="text"
+               th:field="*{observacao}">
+    </div>
+
+    <br>
+
+    <button type="submit">
+        Salvar alterações
+    </button>
+
+</form>
+
+<br>
+
+<a th:href="@{/medicamentos}">
+    Voltar
+</a>
+
+</body>
+
+</html>

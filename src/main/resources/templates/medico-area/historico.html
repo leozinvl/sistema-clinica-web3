@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Consultas Realizadas</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<h1>Consultas Realizadas</h1>
+
+<p>
+    Médico:
+    <strong th:text="${medico.nome}"></strong>
+</p>
+
+<table border="1">
+
+    <thead>
+    <tr>
+        <th>Código</th>
+        <th>Paciente</th>
+        <th>CPF</th>
+        <th>Data/Hora</th>
+        <th>Observação</th>
+        <th>Ação</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="consulta : ${consultas}">
+
+        <td th:text="${consulta.codigo}"></td>
+
+        <td th:text="${consulta.paciente.nome}"></td>
+
+        <td th:text="${consulta.paciente.cpf}"></td>
+
+        <td th:text="${#temporals.format(
+                consulta.dataHora,
+                'dd/MM/yyyy HH:mm'
+        )}">
+        </td>
+
+        <td th:text="${consulta.observacao}"></td>
+
+        <td>
+            <a th:href="@{/area-medico/historico/{codigo}
+                (codigo=${consulta.codigo})}">
+                Ver prontuário
+            </a>
+        </td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+<br>
+
+<a th:href="@{/area-medico}">
+    Voltar para consultas pendentes
+</a>
+
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Novo Receituário</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <h1>Novo Receituário</h1>
+
+    <h2>Paciente</h2>
+
+    <p>
+        <strong>Nome:</strong>
+        <span th:text="${consulta.paciente.nome}"></span>
+    </p>
+
+    <p>
+        <strong>CPF:</strong>
+        <span th:text="${consulta.paciente.cpf}"></span>
+    </p>
+
+    <hr>
+
+    <h2>Receituário</h2>
+
+    <form th:action="@{/area-medico/receituario/salvar}"
+          th:object="${receituario}"
+          method="post">
+
+        <input type="hidden" name="consultaCodigo" th:value="${consulta.codigo}">
+
+        <div>
+            <label>Observação:</label>
+
+            <br>
+
+            <textarea th:field="*{observacao}" rows="5" cols="50"></textarea>
+        </div>
+
+        <br>
+
+        <button type="submit"> Criar Receituário </button>
+
+    </form>
+
+    <br>
+
+    <a th:href="@{/area-medico/historico/{codigo}
+        (codigo=${consulta.codigo})}">
+        Cancelar
+    </a>
+
+</body>
+
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pacientes</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<h1>Pacientes</h1>
+
+<p class="mensagem-sucesso" th:if="${sucesso}" th:text="${sucesso}"></p>
+
+<p class="mensagem-erro" th:if="${erro}" th:text="${erro}"></p>
+
+
+<a th:href="@{/pacientes/novo}">
+    Cadastrar novo paciente
+</a>
+
+<br><br>
+
+<table>
+
+    <thead>
+    <tr>
+        <th>CPF</th>
+        <th>Nome</th>
+        <th>Endereço</th>
+        <th>Contato</th>
+        <th>Plano de Saúde</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="paciente : ${pacientes}">
+
+        <td th:text="${paciente.cpf}"></td>
+        <td th:text="${paciente.nome}"></td>
+        <td th:text="${paciente.endereco}"></td>
+        <td th:text="${paciente.contato}"></td>
+        <td th:text="${paciente.planoSaude}"></td>
+
+        <td>
+
+            <a th:href="@{/pacientes/editar/{cpf}(cpf=${paciente.cpf})}">
+                Editar
+            </a>
+
+            |
+
+            <a th:href="@{/pacientes/excluir/{cpf}(cpf=${paciente.cpf})}">
+                Excluir
+            </a>
+
+        </td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+
+</body>
+
+</html>

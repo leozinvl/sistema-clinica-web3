@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Adicionar Medicamento</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<h1>Adicionar Medicamento ao Receituário</h1>
+
+<form th:action="@{/area-medico/receituario/item/salvar}"
+      th:object="${itemReceituario}"
+      method="post">
+
+    <input type="hidden"
+           name="receituarioCodigo"
+           th:value="${receituarioCodigo}">
+
+    <div>
+        <label>Medicamento:</label>
+
+        <select name="medicamentoCodigo" required>
+
+            <option value="">
+                Selecione um medicamento
+            </option>
+
+            <option th:each="medicamento : ${medicamentos}"
+                    th:value="${medicamento.codigo}"
+                    th:text="${medicamento.nome + ' - ' +
+                              medicamento.dosagem + ' ' +
+                              medicamento.tipoDosagem}">
+            </option>
+
+        </select>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Dosagem prescrita:</label>
+
+        <input type="number"
+               th:field="*{dosagem}"
+               min="1"
+               required>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Intervalo entre doses (horas):</label>
+
+        <input type="number"
+               th:field="*{intervaloEntreDoses}"
+               min="1"
+               required>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Observação:</label>
+
+        <br>
+
+        <textarea th:field="*{observacao}"
+                  rows="4"
+                  cols="50"></textarea>
+    </div>
+
+    <br>
+
+    <button type="submit">
+        Adicionar Medicamento
+    </button>
+
+</form>
+
+</body>
+
+</html>

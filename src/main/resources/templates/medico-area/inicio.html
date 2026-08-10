@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Área do Médico</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <h2>Clínica </h2>
+
+    <nav>
+
+        <a th:href="@{/area-medico}">
+            Pendentes
+        </a>
+
+        <a th:href="@{/area-medico/historico}">
+            Realizadas
+        </a>
+
+        <a th:href="@{/area-medico/logout}">
+            Sair
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main class="container">
+
+    <h1>
+        Bem-vindo,
+        <span th:text="${medico.nome}"></span>
+    </h1>
+
+    <p>
+        CRM:
+        <strong th:text="${medico.crm}"></strong>
+    </p>
+
+
+    <div class="card">
+
+        <h2>Consultas Pendentes</h2>
+
+        <table>
+
+            <thead>
+
+            <tr>
+                <th>Código</th>
+                <th>Paciente</th>
+                <th>CPF</th>
+                <th>Data/Hora</th>
+                <th>Observação</th>
+                <th>Ação</th>
+            </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            <tr th:each="consulta : ${consultas}">
+
+                <td th:text="${consulta.codigo}"></td>
+
+                <td th:text="${consulta.paciente.nome}"></td>
+
+                <td th:text="${consulta.paciente.cpf}"></td>
+
+                <td th:text="${#temporals.format(
+                    consulta.dataHora,
+                    'dd/MM/yyyy HH:mm'
+                )}">
+                </td>
+
+                <td th:text="${consulta.observacao}"></td>
+
+                <td>
+
+                    <a class="btn btn-success"
+                       th:href="@{/area-medico/consulta/{codigo}
+                           (codigo=${consulta.codigo})}">
+                        Atender
+                    </a>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+        <p th:if="${#lists.isEmpty(consultas)}">
+            Nenhuma consulta pendente.
+        </p>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>

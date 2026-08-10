@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Médicos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<h1>Médicos</h1>
+
+<p class="mensagem-sucesso" th:if="${sucesso}" th:text="${sucesso}"></p>
+
+<p class="mensagem-erro" th:if="${erro}" th:text="${erro}"></p>
+
+<a th:href="@{/medicos/novo}">
+    Cadastrar novo médico
+</a>
+
+<br><br>
+
+<table border="1">
+
+    <thead>
+    <tr>
+        <th>CRM</th>
+        <th>Nome</th>
+        <th>Especialidade</th>
+        <th>Contato</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="medico : ${medicos}">
+
+        <td th:text="${medico.crm}"></td>
+        <td th:text="${medico.nome}"></td>
+        <td th:text="${medico.especialidade}"></td>
+        <td th:text="${medico.contato}"></td>
+
+        <td>
+            <a th:href="@{/medicos/editar/{crm}(crm=${medico.crm})}">
+                Editar
+            </a>
+
+            |
+
+            <a th:href="@{/medicos/excluir/{crm}(crm=${medico.crm})}">
+                Excluir
+            </a>
+        </td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+</body>
+
+</html>

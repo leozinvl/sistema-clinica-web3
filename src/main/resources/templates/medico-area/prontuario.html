@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Prontuário</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<h1>Prontuário da Consulta</h1>
+
+<h2>Dados da Consulta</h2>
+
+<p>
+    <strong>Código:</strong>
+    <span th:text="${consulta.codigo}"></span>
+</p>
+
+<p>
+    <strong>Data/Hora:</strong>
+    <span th:text="${#temporals.format(
+        consulta.dataHora,
+        'dd/MM/yyyy HH:mm'
+    )}"></span>
+</p>
+
+<p>
+    <strong>Observação da Consulta:</strong>
+    <span th:text="${consulta.observacao}"></span>
+</p>
+
+<hr>
+
+<h2>Paciente</h2>
+
+<p>
+    <strong>Nome:</strong>
+    <span th:text="${consulta.paciente.nome}"></span>
+</p>
+
+<p>
+    <strong>CPF:</strong>
+    <span th:text="${consulta.paciente.cpf}"></span>
+</p>
+
+<p>
+    <strong>Contato:</strong>
+    <span th:text="${consulta.paciente.contato}"></span>
+</p>
+
+<p>
+    <strong>Plano de Saúde:</strong>
+    <span th:text="${consulta.paciente.planoSaude}"></span>
+</p>
+
+<hr>
+
+<h2>Prontuário</h2>
+
+<p>
+    <strong>Descrição:</strong>
+</p>
+
+<p th:text="${prontuario.descricao}"></p>
+
+<p>
+    <strong>Observação:</strong>
+</p>
+
+<p th:text="${prontuario.observacao}"></p>
+
+<br>
+
+<hr>
+
+<h2>Receituário</h2>
+
+<div th:if="${receituario == null}">
+
+    <p>Nenhum receituário cadastrado para esta consulta.</p>
+
+    <a th:href="@{/area-medico/receituario/novo/{consultaCodigo}
+        (consultaCodigo=${consulta.codigo})}">
+        Criar Receituário
+    </a>
+
+</div>
+
+
+<div th:if="${receituario != null}">
+
+    <p>
+        <strong>Observação:</strong>
+        <span th:text="${receituario.observacao}"></span>
+    </p>
+
+    <h3>Medicamentos prescritos</h3>
+
+    <table border="1">
+
+        <thead>
+        <tr>
+            <th>Medicamento</th>
+            <th>Dosagem prescrita</th>
+            <th>Intervalo entre doses</th>
+            <th>Observação</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="item : ${itensReceituario}">
+
+            <td th:text="${item.medicamento.nome}"></td>
+
+            <td th:text="${item.dosagem}"></td>
+
+            <td>
+                <span th:text="${item.intervaloEntreDoses}"></span>
+                horas
+            </td>
+
+            <td th:text="${item.observacao}"></td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+    <br>
+
+    <a th:href="@{/area-medico/receituario/{codigo}/item/novo
+        (codigo=${receituario.codigo})}">
+        Adicionar medicamento
+    </a>
+
+</div>
+
+<a th:href="@{/area-medico/historico}">
+    Voltar
+</a>
+
+</body>
+
+</html>

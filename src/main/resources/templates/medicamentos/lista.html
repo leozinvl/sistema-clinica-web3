@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Medicamentos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<h1>Medicamentos</h1>
+
+<a th:href="@{/medicamentos/novo}">
+    Cadastrar novo medicamento
+</a>
+
+<br><br>
+
+<table>
+
+    <thead>
+    <tr>
+        <th>Código</th>
+        <th>Nome</th>
+        <th>Dosagem</th>
+        <th>Tipo da Dosagem</th>
+        <th>Descrição</th>
+        <th>Observação</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="medicamento : ${medicamentos}">
+
+        <td th:text="${medicamento.codigo}"></td>
+        <td th:text="${medicamento.nome}"></td>
+        <td th:text="${medicamento.dosagem}"></td>
+        <td th:text="${medicamento.tipoDosagem}"></td>
+        <td th:text="${medicamento.descricao}"></td>
+        <td th:text="${medicamento.observacao}"></td>
+
+        <td>
+
+            <a th:href="@{/medicamentos/editar/{codigo}(codigo=${medicamento.codigo})}">
+                Editar
+            </a>
+
+            |
+
+            <a th:href="@{/medicamentos/excluir/{codigo}(codigo=${medicamento.codigo})}">
+                Excluir
+            </a>
+
+        </td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+</body>
+
+</html>

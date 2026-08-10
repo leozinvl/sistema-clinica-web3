@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Clínica</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="inicio">
+
+    <h1>Sistema Clínica - Leonardo Pessoa</h1>
+
+
+    <p>Escolha uma opção</p>
+
+    <div class="menu">
+
+        <a th:href="@{/pacientes}">Pacientes</a>
+
+        <a th:href="@{/medicos}">Médicos</a>
+
+        <a th:href="@{/medicamentos}">Medicamentos</a>
+
+        <a th:href="@{/consultas}">Consultas</a>
+
+        <a th:href="@{/area-medico/login}">Área do Médico</a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

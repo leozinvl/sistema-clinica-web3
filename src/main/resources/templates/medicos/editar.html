@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Médico</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<h1>Editar Médico</h1>
+
+<form th:action="@{/medicos/atualizar}"
+      th:object="${medico}"
+      method="post">
+
+    <div>
+        <label>CRM:</label>
+        <input type="text"
+               th:field="*{crm}"
+               readonly>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Nome:</label>
+        <input type="text"
+               th:field="*{nome}"
+               required>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Especialidade:</label>
+        <input type="text"
+               th:field="*{especialidade}"
+               required>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Contato:</label>
+        <input type="text"
+               th:field="*{contato}">
+    </div>
+
+    <br>
+
+    <div>
+        <label>Senha:</label>
+        <input type="password"
+               th:field="*{senha}"
+               required>
+    </div>
+
+    <br>
+
+    <button type="submit">
+        Salvar alterações
+    </button>
+
+</form>
+
+<br>
+
+<a th:href="@{/medicos}">
+    Voltar
+</a>
+
+</body>
+
+</html>

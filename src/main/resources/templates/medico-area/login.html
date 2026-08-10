@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Área do Médico</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <h1>Área do Médico</h1>
+
+    <h2>Login</h2>
+
+    <form th:action="@{/area-medico/login}"
+          method="post">
+
+        <div>
+            <label>CRM:</label>
+
+            <input type="text"
+                   name="crm"
+                   required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Senha:</label>
+
+            <input type="password"
+                   name="senha"
+                   required>
+        </div>
+
+        <br>
+
+        <button type="submit">
+            Entrar
+        </button>
+
+    </form>
+
+    <p th:if="${erro != null}"
+       th:text="${erro}">
+    </p>
+
+</body>
+
+</html>

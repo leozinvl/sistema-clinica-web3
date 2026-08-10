@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Consultas</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<h1>Consultas</h1>
+
+<a th:href="@{/consultas/nova}">
+    Cadastrar nova consulta
+</a>
+
+<br><br>
+
+<table border="1">
+
+    <thead>
+    <tr>
+        <th>Código</th>
+        <th>Paciente</th>
+        <th>CPF</th>
+        <th>Médico</th>
+        <th>Especialidade</th>
+        <th>Data/Hora</th>
+        <th>Retorno</th>
+        <th>Observação</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="consulta : ${consultas}">
+
+        <td th:text="${consulta.codigo}"></td>
+
+        <td th:text="${consulta.paciente.nome}"></td>
+
+        <td th:text="${consulta.paciente.cpf}"></td>
+
+        <td th:text="${consulta.medico.nome}"></td>
+
+        <td th:text="${consulta.medico.especialidade}"></td>
+
+        <td th:text="${#temporals.format(
+            consulta.dataHora,
+            'dd/MM/yyyy HH:mm'
+        )}">
+        </td>
+
+        <td th:text="${consulta.dataHoraVolta != null
+            ? #temporals.format(
+                consulta.dataHoraVolta,
+                'dd/MM/yyyy HH:mm'
+              )
+            : '-'}">
+        </td>
+
+        <td th:text="${consulta.observacao}"></td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+</body>
+
+</html>
